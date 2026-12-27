@@ -497,6 +497,7 @@ bool RenderStatePackager::Execute(IArchiver* pArchiver, const char* DumpPath)
             }
         }
 
+        // MajruszEngine change begin
         for (RefCntAutoPtr<IShader>& pShader : Shaders)
         {
             if (!pArchiver->AddShader(pShader))
@@ -504,6 +505,7 @@ bool RenderStatePackager::Execute(IArchiver* pArchiver, const char* DumpPath)
                 LOG_ERROR_AND_THROW("Failed to archive shader '", pShader->GetDesc().Name, "'.");
             }
         }
+        // MajruszEngine change end
 
         for (RefCntAutoPtr<IPipelineState>& pPipeline : Pipelines)
             if (!pArchiver->AddPipelineState(pPipeline))
